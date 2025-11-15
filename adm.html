@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='uploads/admin.css') }}">
+
+    <title>Document</title>
+</head>
+<body>
+    
+   
+    <nav id="nav">
+
+        <p>cadastro de produtos</p>
+        <p> clientes cadastrados</p>
+        <p>produtos </p>
+
+    </nav>
+    <h1>tela de adm</h1>
+<div id="div_pai">
+    <div id="produtos">
+
+        <h2> produtos </h2>
+        {% for produtos in produtos_cadastrados %}
+
+             <p>{{produtos.nome}}</p>
+
+        {% endfor %}
+
+    </div>
+
+    <div id="cadastrar_produtos">
+        <h2> cadastrar produtos</h2>
+        <form action="/cadastro_produto_rota" method='POST' enctype="multipart/form-data" >
+            {{ form.csrf_token }}
+            <div>
+                {{ form.nome.label }}
+                {{form.nome}}
+            </div>
+            <div>
+                {{ form.preco.label }}
+                {{ form.preco}}
+            </div>
+            <div>
+                {{ form.foto.label }}
+                {{ form.foto }}
+            </div>
+            <div>
+                {{ form.quantidade.label }}
+                {{ form.quantidade }}
+            </div>
+            <div>
+
+                {{ form.cadastrar }}
+
+            </div>
+        </form>
+
+    </div>
+
+    <div id="clientes_cadastrados">
+        <h2> clientes</h2>
+        {% for cliente in usuarios %}
+
+           <p>{{ cliente.nome }}</p>
+           <p>{{ cliente.data_e_horario }}</p>
+
+        {% endfor %}
+
+    </div>
+
+
+</div>
+
+{% for message in get_flashed_messages () %}
+
+
+    <li>{{message}}</li>
+
+{% endfor %}
+
+
+</body>
+</html>

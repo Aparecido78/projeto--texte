@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+   <h1> cadastro </h1>
+   <form action="/cadastro_usuario_1" method='POST'>
+    {{ form.csrf_token }}
+    <div>
+
+        {{form.nome.label}}
+        {{form.nome}}
+
+    </div>
+    <div>
+
+        {{form.email.label}}
+        {{form.email}}
+
+    </div>
+    <div>
+
+        {{form.senha.label}}
+        {{form.senha}}
+
+    </div>
+    <div>
+
+        {{form.cadastrar ()}}
+    </div>
+   </form>
+   <a></a>
+</body>
+</html>
